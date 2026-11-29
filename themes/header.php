@@ -53,7 +53,7 @@ if ($pageName == 'top' && !empty($news_id)) {
 	<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 	<!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/yakuhanjp@4.1.1/dist/css/yakuhanjp.css"> -->
 
-	<link href="<?php echo $themeUri; ?>/assets/css/style.css" rel="stylesheet" />
+	<link href="<?php echo $themeUri; ?>/assets/css/style.css?ver=<?php echo filemtime(get_template_directory() . '/assets/css/style.css'); ?>" rel="stylesheet" />
 	<?php wp_head(); ?>
 </head>
 
