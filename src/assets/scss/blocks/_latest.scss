@@ -42,14 +42,19 @@
 
     .latest__row {
       height: 288px + 60px;
-      padding: 30px 20px;
+      padding: 30px 0 20px 30px;
       overflow: hidden;
       display: flex;
       align-items: stretch;
       justify-content: flex-start;
 
       &:nth-child(2n) {
-        background-color: rgba($color-white-1, 0.12);
+        background-image: linear-gradient(
+          90deg,
+          #1f1f1f 0%,
+          #1f1f1f 25%,
+          #000 100%
+        );
       }
 
       &.-tag {
@@ -97,10 +102,13 @@
 
     .latest__item {
       width: 300px !important;
+      margin-right: 2px;
       height: auto;
       flex-shrink: 0;
 
       &.-viewall {
+        margin-right: 0;
+
         > a {
           color: var(--color-white-1);
           aspect-ratio: 3 / 2;
@@ -109,7 +117,8 @@
           display: flex;
           align-items: center;
           justify-content: center;
-          transition: color 400ms var(--ease-linear-out-slow-in),
+          transition:
+            color 400ms var(--ease-linear-out-slow-in),
             background-color 400ms var(--ease-linear-out-slow-in);
 
           .-enabledHover & {
@@ -167,6 +176,7 @@
         line-height: 1;
         overflow: hidden;
         text-overflow: ellipsis;
+        white-space: nowrap;
 
         a {
           font-size: 10px;
@@ -345,7 +355,7 @@
 
       .latest__items {
         margin: cvws(30) cvws(-10) 0 cvws(-30);
-        padding: 0 cvws(20);
+        padding: 0 0 0 cvws(20);
       }
 
       .latest__item {
@@ -356,6 +366,7 @@
         flex-shrink: 0;
 
         &.-viewall {
+          margin: 0 cvws(10);
           > a {
             span {
               font-size: cvws(24);
@@ -384,6 +395,7 @@
 
         .-tags {
           margin-top: cvws(12);
+          padding-bottom: cvws(4);
 
           a {
             font-size: cvws(15);

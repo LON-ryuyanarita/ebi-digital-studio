@@ -20,6 +20,47 @@
   }
 }
 
+@mixin rich-list {
+  ul,
+  ol {
+    margin-top: 1em;
+    margin-bottom: 1em;
+
+    li {
+      padding-left: 1.2em;
+
+      & + li {
+        margin-top: 8px;
+      }
+    }
+
+    a {
+      @include link;
+    }
+  }
+
+  ul li::before {
+    content: '・';
+    width: 1.2em;
+    margin-left: -1.2em;
+    display: inline-block;
+  }
+
+  ol {
+    counter-reset: listnum;
+    list-style: none;
+
+    li::before {
+      width: 1em;
+      margin-left: -1em;
+      font-weight: bold;
+      display: inline-block;
+      counter-increment: listnum;
+      content: counter(listnum) '.';
+    }
+  }
+}
+
 .body {
   & {
     padding-top: 30px;
@@ -37,6 +78,7 @@
       text-decoration-style: solid !important;
       text-decoration-color: var(--color-gray-2) !important;
       text-underline-offset: -2px !important;
+      text-decoration-skip-ink: none !important;
     }
 
     > *:not(.-full) {
@@ -68,7 +110,7 @@
         height: 1px;
         background-color: var(--color-black-1);
         position: absolute;
-        top: 30px + 90px;
+        top: 90px + 26px;
         left: -126px;
       }
     }
@@ -247,10 +289,18 @@
 
   @at-root {
     .body__note {
+      font-size: 12px;
+      color: var(--color-gray-3);
+      line-height: 1.333;
+
       &,
       .body > p + & {
         margin-top: 20px;
         margin-bottom: 20px;
+      }
+
+      a {
+        @include link;
       }
     }
 
@@ -276,14 +326,17 @@
         border-left: 1px solid var(--color-gray-2);
 
         li {
+          display: flex;
+          align-items: flex-start;
+          justify-content: flex-start;
+
           &::before {
             content: '・';
-            display: inline-block;
+            flex-shrink: 0;
           }
         }
 
         a {
-          display: inline-block;
           @include link($color-inherit: true);
         }
       }
@@ -374,6 +427,10 @@
         max-width: $pc-base-width;
         margin: 0 auto;
         padding: 80px 40px 20px;
+      }
+
+      a {
+        @include link;
       }
 
       .-column {
@@ -467,8 +524,11 @@
       border: 1px solid rgba($color-black-1, 0.2);
 
       .-ogp {
-        padding: 35px 30px 35px 330px;
-        position: relative;
+        a {
+          padding: 35px 30px 35px 330px;
+          display: block;
+          position: relative;
+        }
       }
 
       .-img {
@@ -527,7 +587,7 @@
         &.-left {
           .-person {
             &::before {
-              right: -2px;
+              right: -1.5px;
             }
 
             > span {
@@ -535,7 +595,7 @@
             }
           }
 
-          p {
+          .-txt {
             padding-left: 20px;
 
             &::before,
@@ -551,7 +611,7 @@
             padding-left: 125px - 96px;
 
             &::before {
-              left: -2px;
+              left: -1.5px;
               transform: scaleX(-1);
             }
 
@@ -560,7 +620,7 @@
             }
           }
 
-          p {
+          .-txt {
             order: 1;
             padding-right: 20px;
 
@@ -605,29 +665,41 @@
         }
       }
 
-      p {
+      .-txt {
         margin-top: -6px;
-        font-size: 18px;
-        line-height: 1.667;
         position: relative;
 
         &::before,
         &::after {
           content: '';
           width: 1px;
-          background-color: rgba($color-black-1, 0.2);
+          background-color: #ddd;
           position: absolute;
         }
 
         &::before {
-          height: 45px;
+          height: 46px;
           top: 6px;
         }
 
         &::after {
-          top: 6px + 45px + 9px;
+          top: 6px + 44px + 9px;
           bottom: 0;
         }
+
+        p {
+          font-size: 18px;
+          line-height: 1.667;
+          position: relative;
+
+          & + p {
+            margin-top: 14px;
+          }
+        }
+      }
+
+      a {
+        @include link;
       }
     }
 
@@ -646,6 +718,10 @@
 
         p {
           margin-top: 12px;
+
+          & + p {
+            margin-top: 12px;
+          }
         }
 
         a {
@@ -749,8 +825,14 @@
         font-weight: bold;
       }
 
-      p {
+      .-txt {
         text-align: justify;
+
+        p {
+          & + p {
+            margin-top: 15px;
+          }
+        }
       }
     }
 
@@ -786,6 +868,15 @@
           }
         }
       }
+    }
+
+    .body__note,
+    .body__box,
+    .body > blockquote,
+    .body__columns .-txt,
+    .body__dialogue .-txt,
+    .body__comment .-txt {
+      @include rich-list;
     }
   }
 
@@ -843,7 +934,7 @@
         margin-bottom: cvws(24);
 
         & + p {
-          margin-top: cvws(24);
+          margin-top: cvws(32);
         }
 
         small {
@@ -915,6 +1006,9 @@
 
     @at-root {
       .body__note {
+        font-size: cvws(22);
+        line-height: cvws(30);
+
         &,
         .body > p + & {
           margin-top: cvws(24);
@@ -1006,7 +1100,7 @@
 
               p {
                 & + p {
-                  margin-top: cvws(20);
+                  margin-top: cvws(32);
                 }
               }
             }
@@ -1030,8 +1124,7 @@
 
           &.-imgleft {
             .-img {
-              margin-left: 0;
-              margin-right: 32px;
+              margin-right: 0;
             }
           }
 
@@ -1064,7 +1157,9 @@
         margin-top: cvws(70);
 
         .-ogp {
-          padding: cvws(34) cvws(40) cvws(34) cvws(268);
+          a {
+            padding: cvws(34) cvws(40) cvws(34) cvws(268);
+          }
         }
 
         .-img {
@@ -1098,7 +1193,7 @@
           &.-left {
             .-person {
               &::before {
-                right: cvws(-2px);
+                right: cvws(-1.5px);
               }
 
               > span {
@@ -1106,7 +1201,7 @@
               }
             }
 
-            p {
+            .-txt {
               padding-left: cvws(20px);
             }
           }
@@ -1116,14 +1211,14 @@
               padding-left: cvws(125px - 96px);
 
               &::before {
-                left: cvws(-2);
+                left: cvws(-1.5);
               }
 
               > span {
               }
             }
 
-            p {
+            .-txt {
               padding-right: cvws(20);
 
               &::before,
@@ -1137,8 +1232,8 @@
           width: cvws(152);
 
           &::before {
-            width: cvws(16);
-            height: cvws(9);
+            width: cvws(18);
+            height: cvws(12);
             top: cvws(45);
           }
 
@@ -1153,23 +1248,31 @@
           }
         }
 
-        p {
+        .-txt {
           margin-top: cvws(-6);
-          font-size: cvws(30);
-          line-height: cvws(50);
 
           &::before,
           &::after {
+            width: cvws(1);
           }
 
           &::before {
-            height: cvws(45);
+            height: cvws(46);
             top: cvws(6);
           }
 
           &::after {
             top: cvws(6 + 45 + 9);
             bottom: 0;
+          }
+
+          p {
+            font-size: cvws(30);
+            line-height: cvws(50);
+
+            & + p {
+              margin-top: cvws(24);
+            }
           }
         }
       }
@@ -1186,6 +1289,10 @@
 
           p {
             margin-top: cvws(12);
+
+            & + p {
+              margin-top: cvws(28);
+            }
           }
         }
 
@@ -1235,10 +1342,18 @@
             border-right-width: cvws(6);
           }
         }
+
+        .-txt {
+          p {
+            & + p {
+              margin-top: cvws(30);
+            }
+          }
+        }
       }
 
       .body__credit {
-        margin-top: cvws(40);
+        margin-top: cvws(80);
         padding-top: cvws(70);
 
         // .-title {
@@ -1252,8 +1367,23 @@
 
           p {
             & + p {
-              margin-top: cvws(28);
+              margin-top: cvws(32);
             }
+          }
+        }
+      }
+
+
+      .body__note,
+      .body__box,
+      .body > blockquote,
+      .body__columns .-txt,
+      .body__dialogue .-txt,
+      .body__comment .-txt {
+        ul,
+        ol {
+          li + li {
+            margin-top: cvws(15);
           }
         }
       }
