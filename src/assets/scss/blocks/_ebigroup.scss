@@ -492,6 +492,8 @@
       max-width: 1000px;
       aspect-ratio: calc(1000 / 395);
       margin: 74px auto 0;
+      // 中間の画面幅（769〜1100px前後）でもはみ出さないよう、文字を枠の幅に合わせて縮める
+      container-type: inline-size;
 
       @media #{$mq-lte-sp} {
         aspect-ratio: auto;
@@ -544,6 +546,7 @@
 
     &__itemHeading {
       font-size: 23px;
+      font-size: min(23px, 2.3cqw);
       font-weight: 700;
       line-height: 1.5;
 
@@ -558,6 +561,8 @@
       letter-spacing: 0.07em;
       color: $color-gray-1;
       margin-top: 6px;
+      font-size: min(15.2px, 1.52cqw);
+      margin-top: min(6px, 0.6cqw);
 
       @media #{$mq-lte-sp} {
         font-size: 10px;
