@@ -764,4 +764,7 @@ function get_related_cposts_by_tags($post_id)
 
   return new WP_Query($args);
 }
+
+// EBI GROUP ページのグラフ（管理画面で編集）
+require_once get_template_directory() . '/include/f-ebigroup-graph.php';
 ?>

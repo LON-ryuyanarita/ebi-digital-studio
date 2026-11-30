@@ -7,6 +7,7 @@ Template Name: EBI GROUP
 
 <?php
 $themeUri = get_template_directory_uri();
+$ebiGraph = ebi_graph_data();
 ?>
 
 <?php get_header(); ?>
@@ -55,7 +56,7 @@ $themeUri = get_template_directory_uri();
           <br class="pc">
           迅速で質の高いアフターサービスを提供し続け、
           <br class="pc">
-          2024年末時点で累計3万1千台以上のポルシェをお客さまのもとへお届けしてきました。
+          2025年末時点で累計3万4千台以上のポルシェをお客さまのもとへお届けしてきました。
         </p>
         <p>
           オーナーさまの「ポルシェのある生活」がより豊かになるよう、
@@ -293,26 +294,22 @@ $themeUri = get_template_directory_uri();
         <div class="ebigroup__feature__sec">
           <h3 class="ebigroup__feature__secHead">
             <span class="ebigroup__feature__secHeadingMain fontPanchang">SALES</span>
-            <span class="ebigroup__feature__secHeadingSub">直近10年のグループ累計販売台数の推移</span>
+            <span class="ebigroup__feature__secHeadingSub"><?= ebi_graph_nl2br_sp($ebiGraph['sales_sub']) ?></span>
           </h3>
           <figure class="ebigroup__feature__secFig __is1">
             <div class="ebigroup__feature__secFigImg">
-              <picture>
-                <source media="(max-width: 768px)" srcset="<?= $themeUri ?>/assets/img/ebigroup/feature_1_sp.png">
-                <img loading="lazy" src="<?= $themeUri ?>/assets/img/ebigroup/feature_1.png" alt="EBI GROUP（イー・ビー・アイ・グループ｜イービーアイグループ）のポルシェ累計販売台数グラフ｜EBI DIGITAL STUDIO（イー・ビー・アイ・デジタル・スタジオ）｜ポルシェ正規ディーラー EBI GROUP" >
-              </picture>
+              <div class="ebigroup__graphWrap __pc"><?= ebi_graph_sales_svg($ebiGraph, 'pc') ?></div>
+              <div class="ebigroup__graphWrap __sp"><?= ebi_graph_sales_svg($ebiGraph, 'sp') ?></div>
             </div>
             <figcaption class="ebigroup__feature__secFigCaption __right">
-              ※2024年時点のデータ
+              <?= esc_html($ebiGraph['sales_caption']) ?>
             </figcaption>
           </figure>
           <div class="ebigroup__feature__secDesc">
             <p>
-              EBI GROUP がポルシェビジネスをスタートしてから約25年の間に、お客さまへお届けしてきたポルシェ車両のグループ累計販売台数は31,486台に上ります。(2024年末時点)その1台1台すべてにお客さまとの唯一無二のストーリーがあり、語り尽くせないほどたくさんのユニークなエピソードで彩られています。
-              <br>
-              全拠点のハブストア「ポルシェスタジオ銀座」を起点として、グループ全体で次世代のプレミアムカーディーラーのニュースタンダードを確立し、これから先もさらに多くのお客さまへポルシェの魅力をひとつひとつ丁寧にお伝えしていきます。 
-            </p>                
-          </div>              
+              <?= ebi_graph_nl2br($ebiGraph['sales_desc']) ?>
+            </p>
+          </div>
         </div>
         <figure class="ebigroup__feature__secDeco">
           <picture>
@@ -323,26 +320,19 @@ $themeUri = get_template_directory_uri();
         <div class="ebigroup__feature__sec">
           <h3 class="ebigroup__feature__secHead">
             <span class="ebigroup__feature__secHeadingMain fontPanchang">AFTER SALES</span>
-            <span class="ebigroup__feature__secHeadingSub">Porsche AGが定める資格認定プログラム<br class="sp">ZPT [ポルシェ認定テクニシャン]の比率</span>
+            <span class="ebigroup__feature__secHeadingSub"><?= ebi_graph_nl2br_sp($ebiGraph['as_sub']) ?></span>
           </h3>
           <figure class="ebigroup__feature__secFig __is2">
             <div class="ebigroup__feature__secFigImg">
-              <picture>
-                <source media="(max-width: 768px)" srcset="<?= $themeUri ?>/assets/img/ebigroup/feature_2_sp.png">
-                <img loading="lazy" src="<?= $themeUri ?>/assets/img/ebigroup/feature_2.png" alt="PORSCHE AGが定める資格認定プログラムZPT（ポルシェ認定テクニシャン）におけるEBI GROUP（イー・ビー・アイ・グループ｜イービーアイグループ）所属テクニシャンのZPT資格取得率｜EBI DIGITAL STUDIO（イー・ビー・アイ・デジタル・スタジオ）｜ポルシェ正規ディーラー EBI GROUP">
-              </picture>
+              <?= ebi_graph_zpt_svg($ebiGraph) ?>
             </div>
             <figcaption class="ebigroup__feature__secFigCaption">
-              ※2024年時点のデータ
+              <?= esc_html($ebiGraph['as_caption']) ?>
             </figcaption>
-          </figure>              
+          </figure>
           <div class="ebigroup__feature__secDesc">
             <p>
-              EBI GROUP が運営する、東京ベイ辰巳 世田谷 目黒 高輪 小石川の5工場には、総勢約70名のテクニシャンが在籍しています。そのほとんどが、ポルシェテクニシャンとしての技術力を問う世界統一資格ZPTの資格を取得しており、さらにその内19名が最難関にして最高位のゴールド資格を保有しています。EV領域においては、ディーラー向けに開放されたHVE資格[ポルシェ独自の世界統一EV資格]の日本第一号取得者を輩出しました。
-              <br>
-              2024年2月には、日本初の独立型サービスセンター「ポルシェサービスセンター東京ベイ辰巳」をOPENさせ、クラシックからレーシングマシン、最新EVに至るまで、あらゆるポルシェの整備を完璧にこなす精鋭テクニシャンが集結する最高峰の体制を整えました。
-              <br>
-              我々は高度な技術と経験を持つテクニシャンの質と数において、全国のポルシェ正規ディーラーをリードし続けます。                  
+              <?= ebi_graph_nl2br($ebiGraph['as_desc']) ?>
             </p>
           </div>
         </div>

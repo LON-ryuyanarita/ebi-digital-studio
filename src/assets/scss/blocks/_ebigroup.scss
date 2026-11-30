@@ -787,6 +787,112 @@
     }
   }
 
+  // SALES / AFTER SALES のグラフ（管理画面の入力値から SVG で描画）
+  .ebigroup__graphWrap {
+    &.__sp {
+      display: none;
+    }
+
+    @media #{$mq-lte-sp} {
+      &.__pc {
+        display: none;
+      }
+
+      &.__sp {
+        display: block;
+      }
+    }
+  }
+
+  .ebigroup__graph {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+
+    &__grid {
+      fill: none;
+      stroke: #e9ecec;
+    }
+
+    &__baseline {
+      stroke: #d9d9d9;
+    }
+
+    &__bar,
+    &__box {
+      fill: #00b5b4;
+    }
+
+    &__axis,
+    &__year {
+      fill: #575757;
+      font-weight: 700;
+    }
+
+    &__year {
+      letter-spacing: 0.04em;
+    }
+
+    &__val {
+      fill: #404040;
+      font-weight: 500;
+    }
+
+    &__boxLabel,
+    &__boxRow {
+      fill: #fff;
+      font-weight: 700;
+    }
+
+    &__boxNum,
+    &__zptName,
+    &__zptNum {
+      font-family: $font-family-panchang;
+    }
+
+    &__boxNum,
+    &__zptName {
+      font-weight: 500;
+    }
+
+    &__zptNum {
+      font-weight: 700;
+    }
+
+    &__title,
+    &__zptName,
+    &__zptNum,
+    &__zptLabel {
+      fill: #000;
+    }
+
+    &__title,
+    &__zptLabel {
+      font-weight: 700;
+    }
+
+    &__line {
+      fill: #d7000f;
+    }
+
+    &__face {
+      &.__silver {
+        fill: #929da4;
+      }
+
+      &.__bronze {
+        fill: #9a6a4d;
+      }
+    }
+
+    &__leader {
+      fill: none;
+      stroke: #231815;
+      stroke-width: 1.6;
+    }
+  }
+
   .ebigroup__stores {
     padding-top: 120px;
 
